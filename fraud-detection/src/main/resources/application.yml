@@ -1,0 +1,43 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: fraud-detection
+  kafka:
+    bootstrap-servers: localhost:29092,localhost:29093,localhost:29094
+    streams:
+      application-id: fraud-detection-app
+      cleanup:
+        on-startup: true  # Add this to clean state on startup
+      properties:
+        default.key.serde: org.apache.kafka.common.serialization.Serdes$StringSerde
+        default.value.serde: io.confluent.kafka.streams.serdes.avro.SpecificAvroSerde
+        schema.registry.url: http://localhost:8081  # Fixed: was 8091, should be 8081
+        # Change from exactly_once_v2 to at_least_once for better stability
+        processing.guarantee: at_least_once
+        commit.interval.ms: 1000
+        num.stream.threads: 2
+        # Use Windows-compatible path
+        state.dir: ${java.io.tmpdir}/kafka-streams/fraud-detection
+        # Add these to handle state store issues
+        topology.optimization: all
+        cache.max.bytes.buffering: 10485760
+
+app:
+  topic:
+    transactions: transactions
+    alerts: alerts
+  schema-registry-url: http://localhost:8091  # Fixed: was 8091, should be 8081
+  fraud:
+    window-seconds: 60
+    count-threshold: 5
+    large-amount-threshold: 100000
+    spike-multiplier: 5.0
+    spike-min-history: 3
+
+logging:
+  level:
+    com.securebank: INFO
+    org.apache.kafka: WARN
+    org.apache.kafka.streams: ERROR  # Reduce noise

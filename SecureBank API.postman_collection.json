@@ -1,0 +1,152 @@
+{
+  "info": {
+    "_postman_id": "747b2188-9494-4cb8-a7f6-a12c4a9c9b50",
+    "name": "SecureBank API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53369077",
+    "_collection_link": "https://go.postman.co/collection/53369077-747b2188-9494-4cb8-a7f6-a12c4a9c9b50?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Deposit - ACC1001",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"accountId\":\"ACC1001\",\r\n    \"type\":\"DEPOSIT\",\r\n    \"amount\":250.00,\r\n    \"city\":\"Mumbai\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Withdraw - ACC1002",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"accountId\":\"ACC1002\",\r\n    \"type\":\"WITHDRAW\",\r\n    \"amount\":100.00,\r\n    \"city\":\"Delhi\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Transfer - ACC1003",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"accountId\":\"ACC1003\",\r\n    \"type\":\"TRANSFER\",\r\n    \"amount\":500.00,\r\n    \"city\":\"Bangalore\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/transactions",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fraud Trigger - Rapid Withdrawals",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"accountId\":\"ACC1002\",\r\n    \"type\":\"WITHDRAW\",\r\n    \"amount\":50.00,\r\n    \"city\":\"Mumbai\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Duplicate",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"transactionId\":\"DUPLICATE-TEST-001\",\r\n    \"accountId\":\"ACC1001\",\r\n    \"type\":\"DEPOSIT\",\r\n    \"amount\":250.00,\r\n    \"city\":\"Mumbai\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/transactions",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "transactions"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
